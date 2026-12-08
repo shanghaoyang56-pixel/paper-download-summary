@@ -1,0 +1,153 @@
+{
+  "会话": {
+    "会话ID": "local-f1710f4d55d84bc07d2edd31c40b39f6c2796c966b6e4612cbe1ef9311cedeee",
+    "归档时间": "2026-12-08T19:29:08",
+    "研究主题": "BNN 二值乘积中间量与乘积数据分析改进（权重×激活逐元素乘积作为推理基本中间量；乘积/部分和中间量用于剪枝、误差分析与可解释性训练）",
+    "来源": "用户此前使用 ChatGPT 完成的科研论点分析和文献筛选；本会话（Hermes）执行查找、下载与归档"
+  },
+  "研究论点": [
+    {
+      "编号": "论点A",
+      "原始表述": "论点A（二元乘法数据）：在二值神经网络（BNN）的二值化卷积层和全连接层中，权重与输入激活均取值于{-1,+1}。二者的逐元素乘积是推理过程中的基本中间量，各乘积累加形成神经元的加权输入。 机理补充：对于一个有 N 项输入的神经元，每一对权重与激活同号时贡献 +1，异号时贡献 -1；有 M 对同号则点积为 2M-N。这也是 BNN 硬件能用 XNOR 判断每一对是否同号、再通过计数得到点积的依据。",
+      "支撑文献": [
+        "[01] Hubara BNN",
+        "[02] XNOR-Net",
+        "[03]/[03x] FINN/FINN-R"
+      ]
+    },
+    {
+      "编号": "论点B",
+      "原始表述": "论点B（乘法数据分析改进）：在神经网络前向推理中，权重与激活的乘积及其按通道累加的部分和，反映了各输入对当前神经元输出的贡献。已有研究利用这些中间量评估通道冗余、指导模型剪枝，并通过分析二值卷积与全精度卷积之间的输出偏差，改进二值神经网络的计算精度。 补充：落到 BNN 存内计算课题，最有价值的区分是“总和是多少”和“这个总和由哪些位置形成”。例如 (+1,+1,-1,-1) 与 (+1,-1,+1,-1) 总点积都是 0，但前两项部分和分别为 2 和 0；保留分组部分和可与软件参考对照定位偏差，保留逐位 XNOR 结果可定位失配位置。这种可观测性的电路收益仍需方案实测。",
+      "支撑文献": [
+        "[04] ThiNet",
+        "[05] XNOR-Net++",
+        "[06] ISNet"
+      ]
+    }
+  ],
+  "论文": [
+    {
+      "标题": "Binarized Neural Networks",
+      "作者": "I. Hubara, M. Courbariaux, D. Soudry, R. El-Yaniv, Y. Bengio",
+      "年份": 2016,
+      "场所": "NIPS 2016（NeurIPS 官方 proceedings）",
+      "DOI": "",
+      "官链": "https://papers.nips.cc/paper_files/paper/2016/hash/d8330f857a17c53d217014ee776bfd50-Abstract.html",
+      "论点": "论点A（二元乘法数据）：在二值神经网络（BNN）的二值化卷积层和全连接层中，权重与输入激活均取值于{-1,+1}。二者的逐元素乘积是推理过程中的基本中间量，各乘积累加形成神经元的加权输入。",
+      "理由": "[1] 作者明确指出，BNN 的激活和权重均取 -1 或 +1，神经元计算输入的加权和，因此多数浮点乘累加可以用 1 位 XNOR 和计数实现。最值得引用位置：第 3 节 XNOR-Count。",
+      "状态": "已归档（库内复用；NeurIPS 官方 proceedings 正式版，页脚印 30th NIPS 2016 Barcelona）",
+      "原路径": "D:\\01_学术论文与课题\\04_学术类\\Obsidian_study\\SRAM\\研究知识库-从题目到完整方案\\01-核心论文\\二元乘法数据是人工智能模型BNN内的重要数据\\A2_BNN_NeurIPS2016官方proceedings_Hubara.pdf",
+      "归档": "01_论文PDF/[01]_Hubara2016_BNN_NeurIPS.pdf",
+      "sha256": "af2fc1adf44298c79241b742b9e067d611262cb9adbf80e645261905619bbe39"
+    },
+    {
+      "标题": "XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks",
+      "作者": "M. Rastegari, V. Ordonez, J. Redmon, A. Farhadi",
+      "年份": 2016,
+      "场所": "ECCV 2016（Springer LNCS 9908, Part IV, pp.525-542）",
+      "DOI": "10.1007/978-3-319-46493-0_32",
+      "官链": "https://doi.org/10.1007/978-3-319-46493-0_32",
+      "论点": "论点A（二元乘法数据）：在二值神经网络（BNN）的二值化卷积层和全连接层中，权重与输入激活均取值于{-1,+1}。二者的逐元素乘积是推理过程中的基本中间量，各乘积累加形成神经元的加权输入。",
+      "理由": "[2] 作者显式定义了逐项乘积 Ci=HiBi，并说明这些乘积如何构成卷积窗口内的二值点积。如果只引用一篇来支撑“二值乘积是基本中间量”，选这篇。最值得引用位置：第 3.2 节 Binary Dot Product，式（7）至（11）。",
+      "状态": "已归档（库内复用；Springer LNCS 正式版，首页印版权行+DOI）",
+      "原路径": "D:\\01_学术论文与课题\\04_学术类\\Obsidian_study\\SRAM\\研究知识库-从题目到完整方案\\01-核心论文\\二元乘法数据是人工智能模型BNN内的重要数据\\A3_XNOR-Net_ECCV2016正式版LNCS9908_Rastegari.pdf",
+      "归档": "01_论文PDF/[02]_Rastegari2016_XNOR-Net_ECCV-LNCS9908.pdf",
+      "sha256": "05e53ddaf3ba94ec76f2cb95dd0d92bb597ef23d3002dfaadc167633277b752c"
+    },
+    {
+      "标题": "FINN-R: A Framework for Fast, Scalable Binarized Neural Network Inference (FINN 期刊扩展版)",
+      "作者": "Y. Umuroglu, N. J. Fraser, G. Gambardella, M. Blott, P. Leong, M. Jahre, K. Vissers",
+      "年份": 2018,
+      "场所": "ACM TRETS Vol.11 No.3 Article 16（FPGA 2017 会议版的期刊扩展版）",
+      "DOI": "10.1145/3242897",
+      "官链": "https://doi.org/10.1145/3242897",
+      "论点": "论点A（二元乘法数据）：在二值神经网络（BNN）的二值化卷积层和全连接层中，权重与输入激活均取值于{-1,+1}。二者的逐元素乘积是推理过程中的基本中间量，各乘积累加形成神经元的加权输入。",
+      "理由": "[3] FINN 从硬件实现说明，统计正贡献的个数即可得到整个神经元的求和结果，再结合阈值确定输出激活（会议版第 4.2.1 节 Popcount for Accumulation）。本会话按“期刊扩展版>会议初版”口径以 FINN-R 正式版覆盖。",
+      "状态": "已归档（库内复用；TRETS 2018 正式版，首页印卷期页眉）",
+      "原路径": "D:\\01_学术论文与课题\\04_学术类\\Obsidian_study\\SRAM\\研究知识库-从题目到完整方案\\01-核心论文\\二元乘法数据是人工智能模型BNN内的重要数据\\23_FINN-R_TRETS2018_Umuroglu_期刊扩展版.pdf",
+      "归档": "01_论文PDF/[03]_Umuroglu2018_FINN-R_TRETS.pdf",
+      "sha256": "42e107ac94f18f44a397a777259d2cd1d3c23f6eaa4440ec6ca26a2d683d54c2"
+    },
+    {
+      "标题": "FINN: A Framework for Fast, Scalable Binarized Neural Network Inference（会议版 arXiv/作者版）",
+      "作者": "Y. Umuroglu, N. J. Fraser, G. Gambardella, M. Blott, P. Leong, M. Jahre, K. Vissers",
+      "年份": 2017,
+      "场所": "FPGA 2017（会议正式版未获取）；本件为 arXiv:1612.07119 作者版",
+      "DOI": "10.1145/3020078.3021744",
+      "官链": "https://arxiv.org/abs/1612.07119",
+      "论点": "论点A（二元乘法数据）：在二值神经网络（BNN）的二值化卷积层和全连接层中，权重与输入激活均取值于{-1,+1}。二者的逐元素乘积是推理过程中的基本中间量，各乘积累加形成神经元的加权输入。",
+      "理由": "[3] 会议原版支撑同 [03]；本件仅作阅读参考（预印本口径，非正式版）。引文正式支撑用 [03] FINN-R。",
+      "状态": "已归档（仅 arXiv/作者版；会议正式版 ACM 付费墙未获取，见末行“未获取”条目）",
+      "原路径": "D:\\00_桌面工作区\\Bnn研究讨论\\BNN\\07-部署与系统\\FINN_FPGA2017_arXiv1612.07119.pdf",
+      "归档": "01_论文PDF/[03x]_Umuroglu2017_FINN_FPGA2017-arXiv作者版.pdf",
+      "sha256": "051fcdd962807b88222a47bc1a76f47a12d923ad110ee8e39e0237b3772baede"
+    },
+    {
+      "标题": "ThiNet: A Filter Level Pruning Method for Deep Neural Network Compression",
+      "作者": "J.-H. Luo, J. Wu, W. Lin",
+      "年份": 2017,
+      "场所": "ICCV 2017（CVF open access 官方 camera-ready）",
+      "DOI": "10.1109/ICCV.2017.480",
+      "官链": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Luo_ThiNet_A_Filter_ICCV_2017_paper.pdf",
+      "论点": "论点B（乘法数据分析改进）：在神经网络前向推理中，权重与激活的乘积及其按通道累加的部分和，反映了各输入对当前神经元输出的贡献。已有研究利用这些中间量评估通道冗余、指导模型剪枝，并通过分析二值卷积与全精度卷积之间的输出偏差，改进二值神经网络的计算精度。",
+      "理由": "ThiNet 直接验证了一个问题：知道各输入通道的乘积分别贡献了多少，能否帮助判断哪些通道可以删除？作者把输出拆成各输入通道的部分和，考察去掉哪些通道后剩余部分和仍能重建原输出。CUB-200 对照实验（删除 VGG 第一卷积层 60% 滤波器、微调前）：按权重大小选择 Top-1 40.99%，按通道贡献选择 68.24%，最小二乘调整后 70.75%——说明输入数据参与计算后得到的通道贡献可以改善剪枝选择。位置：第 3.2 节、图 2；第 4.1 节、图 4。",
+      "状态": "已归档（本会话新下载；CVF 官方 open access，直连成功）",
+      "原路径": "C:\\Users\\xieemimi\\AppData\\Local\\hermes\\cache\\scratch\\ThiNet_ICCV2017.pdf（scratch 临时区 24h 自动清理；正式落点见主题夹 01-核心论文\\\\详细的乘法数据有利于分析人工智能模型运行并进行改进\\\\）",
+      "归档": "01_论文PDF/[04]_Luo2017_ThiNet_ICCV.pdf",
+      "sha256": "a53c5950f699c205c1f200dde644c2cbb839d616e2c19a0655d3d79df925c47c"
+    },
+    {
+      "标题": "XNOR-Net++: Improved Binary Neural Networks",
+      "作者": "A. Bulat, G. Tzimiropoulos",
+      "年份": 2019,
+      "场所": "BMVC 2019（BMVA 出版终版，arXiv:1909.13863 托管同一文件）",
+      "DOI": "",
+      "官链": "https://arxiv.org/abs/1909.13863",
+      "论点": "论点B（乘法数据分析改进）：在神经网络前向推理中，权重与激活的乘积及其按通道累加的部分和，反映了各输入对当前神经元输出的贡献。已有研究利用这些中间量评估通道冗余、指导模型剪枝，并通过分析二值卷积与全精度卷积之间的输出偏差，改进二值神经网络的计算精度。",
+      "理由": "XNOR-Net++ 给出了与 BNN 课题更贴近的证据：测量二值乘积累加后产生的误差，可以指导缩放因子的设计，进而提高分类精度。作者固定二值权重为 sign(W)，比较二值卷积与全精度卷积在各输出位置的差异：随机卷积层实验（重复 100 次）原 XNOR 缩放输出 L1 距离 0.095±0.002，按通道与空间位置学习的缩放因子降至 0.035±0.001；ImageNet 二值 ResNet-18 Top-1 从 51.2% 提高到 57.1%。位置：第 4.2 节、表 1-2。",
+      "状态": "已归档（库内复用；BMVA 出版终版〔每页大写作者名页眉、无 arXiv 戳记〕；官方存档站 bmvc2019.org 直连+代理均不可达，未能做官方版 sha 对照）",
+      "原路径": "D:\\01_学术论文与课题\\04_学术类\\Obsidian_study\\SRAM\\研究知识库-从题目到完整方案\\01-核心论文\\_对比候选-BNN二值卷积与训练19篇\\A4_XNOR-Net++_BMVC2019终版arXiv托管_Bulat.pdf",
+      "归档": "01_论文PDF/[05]_Bulat2019_XNOR-Net-PP_BMVC.pdf",
+      "sha256": "6aa318365966c579930820dc3ea500a892b7438cfa798c16d052a9d4b08ff546"
+    },
+    {
+      "标题": "Improving deep neural network generalization and robustness to background bias via layer-wise relevance propagation optimization (ISNet)",
+      "作者": "P. R. A. S. Bassi, S. S. J. Dertkigil, A. Cavalli",
+      "年份": 2024,
+      "场所": "Nature Communications 15, 291 (2024)（金 OA）",
+      "DOI": "10.1038/s41467-023-44371-z",
+      "官链": "https://doi.org/10.1038/s41467-023-44371-z",
+      "论点": "论点B（乘法数据分析改进）：在神经网络前向推理中，权重与激活的乘积及其按通道累加的部分和，反映了各输入对当前神经元输出的贡献。已有研究利用这些中间量评估通道冗余、指导模型剪枝，并通过分析二值卷积与全精度卷积之间的输出偏差，改进二值神经网络的计算精度。",
+      "理由": "ISNet 用逐层相关性传播（LRP），依据激活与权重形成的连接贡献，将分类得分逐层分配回输入图像，查看哪些区域影响了判断；随后在训练中惩罚分配到背景区域的相关性。人为背景-类别相关实验提高了对背景变化的鲁棒性；胸部 X 光分类改善了外部数据集泛化。从乘积到解释经过逐层传播，再用解释结果指导训练。",
+      "状态": "已归档（本会话新下载；nature.com 金 OA 正式版直链，首页印 DOI，16p 合订属正常）",
+      "原路径": "C:\\Users\\xieemimi\\AppData\\Local\\hermes\\cache\\scratch\\ISNet_NatComm2024.pdf（scratch 临时区 24h 自动清理；正式落点见主题夹）",
+      "归档": "01_论文PDF/[06]_Bassi2024_ISNet_NatComm.pdf",
+      "sha256": "8e760e9973098ffb2b6fbe01b88c1e685797f48b3256d55f46a3fe029420c0d4"
+    },
+    {
+      "标题": "FINN: A Framework for Fast, Scalable Binarized Neural Network Inference（ACM FPGA 2017 会议正式版）",
+      "作者": "Y. Umuroglu, N. J. Fraser, G. Gambardella, M. Blott, P. Leong, M. Jahre, K. Vissers",
+      "年份": 2017,
+      "场所": "ACM FPGA 2017 proceedings",
+      "DOI": "10.1145/3020078.3021744",
+      "官链": "https://doi.org/10.1145/3020078.3021744",
+      "论点": "论点A（二元乘法数据）：在二值神经网络（BNN）的二值化卷积层和全连接层中，权重与输入激活均取值于{-1,+1}。二者的逐元素乘积是推理过程中的基本中间量，各乘积累加形成神经元的加权输入。",
+      "理由": "[3] 会议原版。ACM 付费墙非 OA（Unpaywall 唯一 OA 副本为 arXiv 预印本），学校仅订 IEEE，官方渠道无法获取；已用期刊扩展版 FINN-R（[03]）覆盖，会议版参考件见 [03x]。",
+      "状态": "未获取（ACM 付费墙，非 OA）",
+      "原路径": "无",
+      "归档": "（无；替代见 01_论文PDF/[03] 与 [03x]）",
+      "sha256": ""
+    }
+  ],
+  "统计": {
+    "清单条目": 8,
+    "归档PDF数": 7,
+    "本会话新下载": 2,
+    "库内复用": 5,
+    "未获取": 1,
+    "异常": [
+      "bmvc2019.org 官方存档站不可达（直连+代理均 000），XNOR-Net++ 未能做官方版 sha 对照；归档件为 BMVA 终版 arXiv 托管口径",
+      "FINN FPGA 2017 ACM 会议正式版未获取（付费墙非 OA），以 FINN-R TRETS 2018 正式版覆盖"
+    ]
+  }
+}
